@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StackReceipt — AI Tools, SaaS Pricing &amp; Real ROI Math</title>
+  <meta name="description" content="Stop overpaying for your software stack. Interactive AI and SaaS pricing receipts, hidden-tier traps, cheaper alternatives, and ROI breakdowns.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="StackReceipt logo">
+        <div>
+          <div class="brand-name">Stack<span>Receipt</span></div>
+          <div class="brand-sub">AI &amp; SaaS Pricing Audits</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="pill-link" href="https://instagram.com/stackreceipthq" target="_blank" rel="noopener">Instagram</a>
+        <a class="pill-link" href="https://youtube.com/@stackreceiptshqusa" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Stop Overpaying For Your Stack</span>
+      <h1>The real receipt behind AI &amp; SaaS pricing.</h1>
+      <p class="lead">We audit bloated monthly subscriptions, overlapping AI tools, and hidden pricing tiers—so you only pay for software that actually earns its seat.</p>
+      <div class="tag-row">
+        <span class="cat-chip">AI Assistants</span>
+        <span class="cat-chip">Automation</span>
+        <span class="cat-chip">Email &amp; Newsletters</span>
+        <span class="cat-chip">Hosting &amp; Infrastructure</span>
+      </div>
+    </section>
+
+    <div class="section-label">Interactive Audit #01 • Monthly Billed List Prices (Dec 2026)</div>
+    <section class="receipt" aria-label="Interactive AI Stack Receipt Calculator">
+      <div class="receipt-head">
+        <div>
+          <h2 class="receipt-title">MONTHLY AI STACK RECEIPT</h2>
+          <div class="receipt-sub">Toggle tools below to audit your real monthly &amp; annual spend</div>
+        </div>
+        <span class="status-pill" id="audit-badge">LIVE AUDIT</span>
+      </div>
+      <div class="dashed"></div>
+
+      <div id="items-list">
+        <label class="item-row cut"><div class="item-left"><input type="checkbox" data-price="69"><div><div class="item-name">Jasper Pro</div><div class="item-role">AI writing • overlaps with core LLM</div></div></div><div class="item-price">$69/mo</div></label>
+        <label class="item-row cut"><div class="item-left"><input type="checkbox" data-price="24"><div><div class="item-name">Notion Business (AI)</div><div class="item-role">Per seat monthly • optional workspace AI</div></div></div><div class="item-price">$24/mo</div></label>
+        <label class="item-row kept"><div class="item-left"><input type="checkbox" data-price="20" checked><div><div class="item-name">ChatGPT Plus</div><div class="item-role">Core general AI assistant (pick 1 core)</div></div></div><div class="item-price">$20/mo</div></label>
+        <label class="item-row cut"><div class="item-left"><input type="checkbox" data-price="20"><div><div class="item-name">Claude Pro</div><div class="item-role">Strong writing/code • duplicate if keeping ChatGPT</div></div></div><div class="item-price">$20/mo</div></label>
+        <label class="item-row kept"><div class="item-left"><input type="checkbox" data-price="20" checked><div><div class="item-name">Perplexity Pro</div><div class="item-role">Live cited search &amp; research</div></div></div><div class="item-price">$20/mo</div></label>
+      </div>
+
+      <div class="dashed"></div>
+      <div class="totals">
+        <div>
+          <div class="tot-label">Your Selected Monthly Stack</div>
+          <div id="yr-total" style="font-size:0.94rem;color:#059669;font-weight:700;">$480/year</div>
+        </div>
+        <div class="tot-big" id="mo-total">$40/mo</div>
+      </div>
+
+      <div class="save-banner">
+        <span id="save-label">Trimmed vs. full $153/mo stack</span>
+        <span id="save-amt">SAVE $1,356/YR</span>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <a class="btn btn-blue" href="ai-stack.html">Read Full Breakdown &amp; Tool Links →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What We Audit Weekly</h2>
+      <p>Every StackReceipt breakdown compares publicly listed monthly and annual billing tiers, flags duplicate features across popular apps, and tracks real cost-per-seat ROI—never fake claims or invented benchmarks.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:hello@stackreceipthq.com?subject=Subscribe%20to%20StackReceipt%20Audit">Get Weekly Stack Audits</a>
+        <a class="btn btn-ghost" href="privacy.html">Disclosures &amp; Privacy</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ai-stack.html">AI Stack Audit #01</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:hello@stackreceipthq.com">Contact</a>
+      </div>
+      <p style="margin:0 0 8px;"><strong>Affiliate Disclosure:</strong> Some links published on StackReceipt may be affiliate links, meaning we may earn a commission on qualifying signups at no extra cost to you. Opinions and pricing audits are based on publicly listed vendor plans verified at publication.</p>
+      <p style="margin:0;">SaaS pricing changes frequently; confirm current plans on the vendor's checkout page. © 2026 StackReceipt (@stackreceipthq / @stackreceiptshqusa).</p>
+    </footer>
+  </div>
+
+  <script>
+    const FULL_MONTHLY = 153;
+    const rows = Array.from(document.querySelectorAll('#items-list .item-row'));
+    function recalc() {
+      let monthly = 0;
+      rows.forEach(row => {
+        const cb = row.querySelector('input');
+        const p = parseFloat(cb.dataset.price) || 0;
+        if (cb.checked) {
+          monthly += p;
+          row.classList.add('kept');
+          row.classList.remove('cut');
+        } else {
+          row.classList.add('cut');
+          row.classList.remove('kept');
+        }
+      });
+      const savedYr = (FULL_MONTHLY - monthly) * 12;
+      document.getElementById('mo-total').textContent = `$${monthly}/mo`;
+      document.getElementById('yr-total').textContent = `$${(monthly * 12).toLocaleString()}/year`;
+      document.getElementById('save-amt').textContent = savedYr > 0 ? `SAVE $${savedYr.toLocaleString()}/YR` : 'FULL STACK SELECTED';
+      document.getElementById('save-label').textContent = savedYr > 0 ? `Saving $${FULL_MONTHLY - monthly}/mo vs. $153/mo bloated stack` : 'Uncheck overlapping tools above to cut spend';
+    }
+    rows.forEach(row => row.querySelector('input').addEventListener('change', recalc));
+    recalc();
+  </script>
+</body>
+</html>
